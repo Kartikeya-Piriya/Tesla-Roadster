@@ -2,7 +2,7 @@
 
 I built Tesla Roadster, a 3D driving game for the browser.
 
-**[Play the game](https://tesla-ride-private-playtest.dressyfjord16.chatgpt.site/)**
+**[Play the game](https://kartikeya-piriya.github.io/Tesla-Roadster/)**
 
 This repository contains the compiled web build in `dist/`, not the original editable project. The current build restores two missing traffic models from the first mobile deployment. The graphics and handling were not changed.
 
