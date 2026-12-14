@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0e1013"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tesla Ride"><meta name="description" content="Jump, fly and flip a Roadster through coastal traffic. A fan-made game."><title>Tesla Ride</title><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest">  <script type="module" crossorigin src="./assets/main-DONp3qsy.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/lamps-DClsRP1U.js">
+  <link rel="modulepreload" crossorigin href="./assets/sea-gYv6Kqxj.js">
+  <link rel="modulepreload" crossorigin href="./assets/traffic-Dk_UqzJU.js">
+  <link rel="stylesheet" crossorigin href="./assets/lamps-DIzJ0OSr.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-WSPnW0e7.css">
+<link rel="stylesheet" href="./duo.css"><script type="module" src="./duo.js"></script><meta name="roadster-race-relay" content="https://roadster-duo-relay.dressyfjord16.chatgpt.site"></head><body data-theme="day" data-state="load">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="tesla" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z"/></symbol>
+ <symbol id="i-l" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+ <symbol id="i-fly" viewBox="0 0 24 24"><path d="m6 12 6-6 6 6M6 18.5l6-6 6 6"/></symbol><symbol id="i-boost" viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.5h6l-1 8 9-12h-6.2z"/></symbol>
+ <symbol id="i-brake" viewBox="0 0 24 24"><path d="m6 6 6 6 6-6M6 12.5l6 6 6-6"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 1 2.6 5.7"/><path d="M4 7.2 4.5 12l4.7-1"/></symbol><symbol id="i-front" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 0-2.6 5.7"/><path d="m20 7.2-.5 4.8-4.7-1"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"/></symbol>
+ <symbol id="i-snd" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path d="m16 9.5 5 5m0-5-5 5"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol></defs></svg>
+<canvas id="c"></canvas>
+<div id="hud" aria-hidden="true">
+ <div class="speed"><div><b id="mph">0</b><span>mph</span></div><div class="gas"><i id="gas"></i></div><small><em id="gasl">Nitrogen</em><em id="gasp">100%</em></small></div>
+ <div class="score"><b id="score">0</b><span id="mult"></span><small id="place"></small></div>
+ <canvas id="radar" width="264" height="336"></canvas>
+</div>
+<div id="pop" aria-live="polite"></div>
+<div id="tools"><button data-a="theme" aria-label="Switch day and night" title="Day or night (T)"><svg class="t-sun"><use href="#i-sun"/></svg><svg class="t-moon"><use href="#i-moon"/></svg></button><button data-a="sound" aria-label="Sound" title="Sound (M)"><svg class="s-on"><use href="#i-snd"/></svg><svg class="s-off"><use href="#i-mute"/></svg></button><button id="bP" aria-label="Pause" title="Pause (P)"><svg><use href="#i-pause"/></svg></button></div>
+<section id="title"><svg class="logo" role="img" aria-label="Tesla"><use href="#tesla"/></svg><h1>Tesla Ride</h1><p>Jump it. Flip it. Fly over it.</p><div class="row"><button class="btn pri" id="start">Drive</button><button class="btn duo-entry" id="duo-open" type="button">Multiplayer</button><span class="best" id="tbest"></span></div>
+ <ul class="keys"><li><span><kbd>←</kbd><kbd>→</kbd></span>Change lane</li><li><span><kbd>Space</kbd></span>Tap to jump, hold to fly</li><li><span><kbd>B</kbd></span>Back flip</li><li><span><kbd>F</kbd></span>Front flip</li><li><span><kbd>Q</kbd><kbd>E</kbd></span>Barrel roll</li><li><span><kbd>Shift</kbd></span>Boost</li><li><span><kbd>↓</kbd></span>Air brake</li></ul></section>
+<section id="over" class="sheet"><h2 id="ohead">Wrecked</h2><div class="res"><b id="oscore">0</b><span id="obest"></span></div><ul id="ostats"></ul><div class="row"><button class="btn pri" id="again">Drive again</button><button class="btn sec" data-a="home">Home</button></div></section>
+<section id="pause" class="sheet"><h2>Paused</h2><div class="col"><button class="btn pri" id="resume">Continue</button><button class="btn sec" id="restart">Restart</button><div class="split"><button class="btn sec" data-a="theme"><svg class="t-sun"><use href="#i-sun"/></svg><svg class="t-moon"><use href="#i-moon"/></svg><span class="t-lab"></span></button><button class="btn sec" data-a="sound"><svg class="s-on"><use href="#i-snd"/></svg><svg class="s-off"><use href="#i-mute"/></svg><span class="s-lab"></span></button></div><button class="btn txt" id="quit">End this drive</button></div></section>
+<div id="touch"><div class="pad lane"><button data-k="L" aria-label="Lane left"><svg><use href="#i-l"/></svg></button><button data-k="R" aria-label="Lane right"><svg><use href="#i-r"/></svg></button></div>
+ <div class="pad flip"><button data-k="BF" aria-label="Back flip"><svg><use href="#i-back"/></svg><span>Back<br> flip</span></button><button data-k="FF" aria-label="Front flip"><svg><use href="#i-front"/></svg><span>Front<br> flip</span></button></div>
+ <button class="rnd brake" data-k="D" aria-label="Air brake"><svg><use href="#i-brake"/></svg>Brake</button><button class="rnd boost" data-k="B" aria-label="Boost"><svg><use href="#i-boost"/></svg>Boost</button><button class="rnd fly" data-k="S" aria-label="Tap to jump, hold to fly"><svg><use href="#i-fly"/></svg>Fly</button></div>
+<footer>Fan-made game. Not affiliated with or endorsed by Tesla.</footer>
+<div id="load"><svg class="logo"><use href="#tesla"/></svg><b></b></div><dialog class="duo" id="duo-dialog" aria-labelledby="duo-heading">
+<button type="button" class="duo-close" id="duo-close" aria-label="Close multiplayer">×</button>
+<p class="duo-tag">ROADSTER / DUO</p><h2 id="duo-heading">Race a friend</h2>
+<p id="duo-desc">Two drivers. One coastal sprint. Your invite opens the game directly.</p>
+<div class="duo-row"><button type="button" id="duo-new">Create room</button><button type="button" id="duo-join" hidden>Join race</button></div>
+<div id="duo-invite" hidden><label for="duo-link">Private invite link</label><div class="duo-row"><input id="duo-link" readonly><button type="button" id="duo-copy" class="duo-secondary">Copy</button></div></div>
+<div id="duo-players" hidden><span id="duo-you">You</span><span id="duo-friend">Waiting for friend</span></div>
+<button type="button" id="duo-ready" hidden>Ready to drive</button>
+<button type="button" id="duo-rematch" hidden>Start rematch</button>
+<p id="duo-state" role="status" aria-live="polite"></p>
+<p class="duo-fine">Invite-only rooms · Visible cars don’t collide with each other.</p>
+</dialog>
+<aside id="duo-race-hud" hidden aria-label="Multiplayer race">
+<div id="duo-race-status">DUO RACE</div><div id="duo-gap">Waiting for opponent</div><progress id="duo-progress" max="800" value="0" aria-label="Distance to finish"></progress>
+<button type="button" id="duo-quit" title="Leave multiplayer">Leave</button>
+</aside>
+</body></html>
